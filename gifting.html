@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaGift | Corporate Gifting Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="High-tech corporate gifting platform with analytics-ready experiences, real-time dashboards, and automated campaigns." />
+
+  <!-- GA4: REPLACE G-XXXXXXX WITH YOUR OWN MEASUREMENT ID -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3E6CNP4Q1P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3E6CNP4Q1P'); // Replace with your GA4 ID
+  </script>
+
+  <!-- Font Awesome for Instagram + icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />  <!-- [web:26][web:32] -->
+
+  <style>
+    :root{
+      --bg:#020617;
+      --bg-soft:#020617;
+      --bg-elevated:#020617;
+      --bg-card:#020617;
+      --primary:#22d3ee;
+      --primary-soft:rgba(34,211,238,0.12);
+      --accent:#a855f7;
+      --accent-soft:rgba(168,85,247,0.18);
+      --border:rgba(148,163,184,0.35);
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --danger:#f97373;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+      background:radial-gradient(circle at top,#0b1120 0,#020617 52%,#000 100%);
+      color:var(--text);
+      scroll-behavior:smooth;
+    }
+    body{min-height:100vh;position:relative;}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    /* Layout helpers */
+    .container{max-width:1160px;margin:0 auto;padding:0 18px}
+
+    /* Top nav */
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:blur(16px);
+      background:linear-gradient(to right,rgba(15,23,42,0.88),rgba(15,23,42,0.92));
+      border-bottom:1px solid rgba(148,163,184,0.35);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;
+    }
+    .nav-left{display:flex;align-items:center;gap:10px}
+    .logo-badge{
+      width:32px;height:32px;border-radius:16px;
+      background:conic-gradient(from 210deg,#22d3ee,#a855f7,#22d3ee);
+      padding:2px;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 0 25px rgba(34,211,238,0.32);
+    }
+    .logo-inner{
+      width:100%;height:100%;border-radius:14px;
+      background:#020617;
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.9rem;
+      color:var(--primary);
+      font-weight:700;
+    }
+    .brand-text{
+      display:flex;flex-direction:column;gap:2px;
+    }
+    .brand-name{font-weight:600;font-size:1rem;letter-spacing:.04em;text-transform:uppercase}
+    .brand-sub{font-size:.7rem;color:var(--muted)}
+    .nav-links{
+      display:flex;gap:18px;font-size:.85rem;color:var(--muted);
+    }
+    .nav-links a{
+      position:relative;padding:4px 0;
+    }
+    .nav-links a:after{
+      content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      border-radius:999px;transition:.22s;
+    }
+    .nav-links a:hover{color:var(--text);}
+    .nav-links a:hover:after{width:100%;}
+    .nav-cta{display:flex;align-items:center;gap:10px;}
+    .pill{
+      font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;
+      padding:4px 8px;border-radius:999px;
+      background:rgba(15,23,42,0.9);color:var(--muted);
+      border:1px solid rgba(148,163,184,0.6);
+    }
+    .btn{
+      border:none;cursor:pointer;
+      padding:9px 16px;border-radius:999px;
+      font-size:.85rem;font-weight:500;
+      display:inline-flex;align-items:center;gap:6px;
+      transition:.18s ease-in-out;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),#22c55e);
+      color:#0b1120;
+      box-shadow:0 14px 30px rgba(34,197,94,0.28);
+    }
+    .btn-primary:hover{transform:translateY(-1px) scale(1.01);}
+    .btn-outline{
+      background:rgba(15,23,42,0.9);
+      color:var(--primary);
+      border:1px solid rgba(148,163,184,0.5);
+    }
+    .btn-outline:hover{background:rgba(15,23,42,1);}
+
+    /* Hero section */
+    main{padding:26px 0 60px;}
+    section{padding:40px 0;}
+    #home{padding-top:28px;}
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:32px;align-items:center;
+    }
+    .hero-eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:3px 9px;border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(148,163,184,0.7);
+      font-size:.75rem;color:var(--muted);
+      margin-bottom:10px;
+    }
+    .hero-dot{
+      width:8px;height:8px;border-radius:999px;
+      background:radial-gradient(circle,#22c55e,#22d3ee);
+      box-shadow:0 0 12px rgba(22,197,129,0.8);
+    }
+    .hero_title{
+      font-size:2.25rem;line-height:1.15;margin-bottom:10px;
+      background:linear-gradient(120deg,#e5e7eb,#22d3ee,#a855f7);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .hero_sub{
+      font-size:.96rem;color:var(--muted);
+      max-width:500px;margin-bottom:18px;
+    }
+    .hero-badges{
+      display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:.78rem;
+    }
+    .hero-badge{
+      padding:4px 9px;border-radius:999px;
+      border:1px solid rgba(148,163,184,0.55);
+      background:rgba(15,23,42,0.9);color:var(--muted);
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+    .hero-kpis{
+      display:flex;flex-wrap:wrap;gap:20px;font-size:.8rem;color:var(--muted);
+    }
+    .hero-kpis strong{display:block;font-size:.9rem;color:var(--text);}
+    .hero-right{
+      position:relative;
+      background:radial-gradient(circle at top,#22d3ee33,#020617 55%);
+      border-radius:24px;padding:16px;
+      border:1px solid rgba(148,163,184,0.4);
+      box-shadow:0 20px 60px rgba(15,23,42,0.9);
+      overflow:hidden;
+    }
+    .glow-orb{
+      position:absolute;width:220px;height:220px;border-radius:999px;
+      background:radial-gradient(circle,#22d3ee55 0,transparent 60%);
+      top:-60px;right:-40px;filter:blur(2px);
+      pointer-events:none;
+    }
+    .hero-dashboard{
+      position:relative;
+      background:rgba(15,23,42,0.92);
+      border-radius:18px;padding:14px;
+      border:1px solid rgba(148,163,184,0.55);
+      backdrop-filter:blur(10px);
+    }
+    .hero-dashboard-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:10px;font-size:.78rem;color:var(--muted);
+    }
+    .status-pill{
+      padding:3px 7px;border-radius:999px;
+      background:rgba(22,163,74,0.16);color:#bbf7d0;
+      border:1px solid rgba(34,197,94,0.5);
+    }
+    .chart-row{
+      display:grid;grid-template-columns:1.4fr 1fr;gap:10px;font-size:.78rem;
+    }
+    .spark{
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#22d3ee33,#a855f755);
+      position:relative;
+      overflow:hidden;
+    }
+    .spark::before{
+      content:"";position:absolute;inset:0;
+      background-image:
+        linear-gradient(120deg,rgba(15,23,42,.92) 0,transparent 50%,rgba(15,23,42,.92) 100%),
+        repeating-linear-gradient(90deg,rgba(15,23,42,.7) 0,rgba(15,23,42,.7) 1px,transparent 1px,transparent 3px);
+      mix-blend-mode:soft-light;
+    }
+    .stat-card{
+      border-radius:12px;padding:9px;
+      background:rgba(15,23,42,0.95);
+      border:1px solid rgba(148,163,184,0.45);
+    }
+    .stat-label{font-size:.74rem;color:var(--muted);}
+    .stat-value{font-size:.95rem;font-weight:600;margin-top:3px;}
+    .stat-tag{
+      margin-top:4px;font-size:.72rem;
+      color:#4ade80;
+      display:inline-flex;align-items:center;gap:3px;
+    }
+    .stat-tag i{font-size:.65rem;}
+    .event-log{
+      margin-top:10px;
+      border-radius:12px;
+      border:1px dashed rgba(148,163,184,0.45);
+      padding:8px;
+      font-size:.72rem;
+      color:var(--muted);
+    }
+    .event-item{
+      display:flex;justify-content:space-between;
+      margin-bottom:4px;
+    }
+    .event-item span:first-child{color:var(--text);}
+    .event-item:last-child{margin-bottom:0;}
+
+    /* Sections generic */
+    .section-head{text-align:center;margin-bottom:24px;}
+    .section-eyebrow{
+      font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px;
+    }
+    .section-title{
+      font-size:1.45rem;margin-bottom:8px;
+      background:linear-gradient(120deg,#e5e7eb,#22d3ee);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .section-sub{
+      font-size:.9rem;color:var(--muted);
+      max-width:520px;margin:0 auto;
+    }
+
+    /* About */
+    .about-grid{
+      display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);
+      gap:26px;
+    }
+    .panel{
+      border-radius:18px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(148,163,184,0.45);
+      padding:16px;
+      font-size:.86rem;
+    }
+    .panel h3{font-size:.98rem;margin-bottom:6px;}
+    .panel ul{margin-left:16px;margin-top:6px;}
+    .panel li{margin-bottom:4px;color:var(--muted);}
+    .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:.75rem;}
+    .tag{
+      padding:3px 8px;border-radius:999px;
+      background:var(--primary-soft);
+      color:var(--primary);
+      border:1px solid rgba(34,211,238,0.35);
+    }
+    .tag-alt{
+      background:var(--accent-soft);color:#e9d5ff;
+      border:1px solid rgba(168,85,247,0.5);
+    }
+
+    /* Pricing */
+    .pricing-grid{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:20px;
+    }
+    .plan{
+      border-radius:18px;padding:16px;
+      background:rgba(15,23,42,0.96);
+      border:1px solid rgba(148,163,184,0.5);
+      position:relative;
+      overflow:hidden;
+    }
+    .plan.popular{
+      border-color:var(--primary);
+      box-shadow:0 0 40px rgba(34,211,238,0.25);
+    }
+    .plan-badge{
+      position:absolute;top:10px;right:12px;
+      font-size:.7rem;
+      padding:3px 7px;border-radius:999px;
+      background:rgba(34,211,238,0.14);color:var(--primary);
+      border:1px solid rgba(34,211,238,0.5);
+    }
+    .plan h3{font-size:1rem;margin-bottom:4px;}
+    .plan-desc{font-size:.8rem;color:var(--muted);margin-bottom:10px;}
+    .plan-price{
+      font-size:1.1rem;font-weight:600;margin-bottom:6px;
+    }
+    .plan-price span{font-size:.8rem;color:var(--muted);font-weight:400;}
+    .plan ul{margin-left:16px;margin:8px 0 12px;}
+    .plan li{font-size:.82rem;color:var(--muted);margin-bottom:4px;}
+    .plan-cta{font-size:.8rem;color:var(--muted);}
+
+    /* Contact */
+    .contact-grid{
+      display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+      gap:22px;
+    }
+    form{
+      font-size:.86rem;
+    }
+    .field{margin-bottom:9px;}
+    label{
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:.76rem;color:var(--muted);margin-bottom:3px;
+    }
+    .req{color:var(--danger);margin-left:4px;}
+    input,select,textarea{
+      width:100%;padding:8px 10px;border-radius:10px;
+      border:1px solid rgba(148,163,184,0.6);
+      background:rgba(15,23,42,0.9);
+      color:var(--text);font-size:.84rem;
+      outline:none;transition:.17s;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 1px rgba(34,211,238,0.4);
+    }
+    textarea{min-height:80px;resize:vertical;}
+    .helper{font-size:.74rem;color:var(--muted);margin-top:3px;}
+    .contact-side{
+      font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:10px;
+    }
+    .contact-chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:4px 10px;border-radius:999px;
+      background:rgba(34,197,94,0.16);
+      color:#bbf7d0;font-size:.76rem;
+      border:1px solid rgba(34,197,94,0.5);
+      width:max-content;
+    }
+
+    /* Chatbox */
+    .chat-launcher{
+      position:fixed;right:18px;bottom:18px;z-index:60;
+    }
+    .chat-btn{
+      width:54px;height:54px;border-radius:999px;
+      border:none;cursor:pointer;
+      background:radial-gradient(circle at 20% 20%,#22d3ee,#6366f1);
+      box-shadow:0 18px 40px rgba(79,70,229,0.7);
+      display:flex;align-items:center;justify-content:center;
+      color:#e5e7eb;font-size:1.4rem;
+      position:relative;
+    }
+    .chat-ping{
+      position:absolute;inset:-4px;
+      border-radius:999px;
+      border:1px solid rgba(129,140,248,0.7);
+      animation:ping 1.8s infinite;
+    }
+    @keyframes ping{
+      0%{transform:scale(1);opacity:.9;}
+      100%{transform:scale(1.5);opacity:0;}
+    }
+    .chat-window{
+      position:fixed;right:20px;bottom:86px;z-index:60;
+      width:290px;max-height:380px;
+      background:rgba(15,23,42,0.98);
+      border-radius:18px;
+      border:1px solid rgba(148,163,184,0.7);
+      box-shadow:0 18px 50px rgba(15,23,42,0.95);
+      display:none;flex-direction:column;
+      overflow:hidden;
+    }
+    .chat-header{
+      padding:10px 12px;
+      border-bottom:1px solid rgba(51,65,85,0.9);
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:.8rem;
+    }
+    .chat-header span{color:var(--muted);}
+    .chat-status{
+      display:flex;align-items:center;gap:6px;font-size:.72rem;color:#4ade80;
+    }
+    .chat-status-dot{
+      width:7px;height:7px;border-radius:999px;background:#22c55e;
+      box-shadow:0 0 10px rgba(34,197,94,0.9);
+    }
+    .chat-body{
+      padding:10px 10px 4px;
+      flex:1;overflow-y:auto;font-size:.78rem;
+    }
+    .msg{
+      max-width:82%;padding:7px 9px;border-radius:12px;
+      margin-bottom:6px;line-height:1.4;
+    }
+    .msg-bot{
+      background:rgba(15,23,42,1);
+      border:1px solid rgba(148,163,184,0.7);
+      border-radius:12px 12px 12px 4px;
+    }
+    .msg-user{
+      background:var(--primary-soft);
+      color:var(--text);
+      border-radius:12px 12px 4px 12px;
+      margin-left:auto;
+    }
+    .chat-input{
+      padding:8px;
+      border-top:1px solid rgba(51,65,85,0.9);
+      display:flex;align-items:center;gap:6px;
+    }
+    .chat-input input{
+      flex:1;padding:7px 9px;font-size:.78rem;
+      border-radius:999px;
+    }
+    .chat-input button{
+      border:none;background:transparent;color:var(--primary);
+      font-size:1.1rem;cursor:pointer;
+    }
+
+    /* Side IMC bar (Instagram etc.) */
+    .side-imc{
+      position:fixed;left:18px;top:50%;transform:translateY(-50%);
+      z-index:50;
+      display:flex;flex-direction:column;gap:10px;
+      align-items:center;
+    }
+    .side-line{
+      width:2px;height:46px;
+      background:linear-gradient(to bottom,#22d3ee,#a855f7);
+      border-radius:999px;
+    }
+    .imc-icon{
+      width:36px;height:36px;border-radius:999px;
+      display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 30% 30%,#f9a8d4,#fb7185,#f97316,#22c55e);
+      color:white;font-size:1.1rem;
+      box-shadow:0 10px 26px rgba(248,113,113,0.68);
+      transition:.18s;
+    }
+    .imc-icon:hover{transform:translateY(-2px) scale(1.03);}
+    .side-label{
+      writing-mode:vertical-rl;
+      font-size:.65rem;color:var(--muted);letter-spacing:.15em;
+      text-transform:uppercase;margin-top:4px;
+    }
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(51,65,85,0.9);
+      padding:14px 0 18px;
+      background:radial-gradient(circle at top,#020617,#020617);
+      font-size:.76rem;color:var(--muted);
+    }
+    .footer-inner{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:10px;flex-wrap:wrap;
+    }
+    .footer-links{display:flex;gap:12px;}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero,.about-grid,.pricing-grid,.contact-grid{
+        grid-template-columns:1fr;
+      }
+      .hero-right{order:-1;}
+      .pricing-grid{gap:16px;}
+    }
+    @media (max-width:768px){
+      .nav-links{display:none;}
+      .nav-cta .pill{display:none;}
+      .side-imc{left:10px;}
+      .chat-window{right:10px;width:260px;}
+      .chat-launcher{right:10px;}
+    }
+    @media (max-width:480px){
+      .hero_title{font-size:1.7rem;}
+      .hero_sub{font-size:.86rem;}
+      .side-imc{display:none;} /* hide bar on very small screens */
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed IMC (Instagram) side bar -->
+  <aside class="side-imc">
+    <div class="side-line"></div>
+    <a href="https://www.instagram.com/your_imc_handle" target="_blank" rel="noopener" class="imc-icon" aria-label="Visit Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <div class="side-label">IMC CHANNEL</div>
+  </aside>
+
+  <!-- Chatbox -->
+  <div class="chat-launcher">
+    <button class="chat-btn" id="chatToggle" aria-label="Open chat">
+      <div class="chat-ping"></div>
+      <i class="fa-regular fa-comments"></i>
+    </button>
+  </div>
+  <div class="chat-window" id="chatWindow" aria-live="polite">
+    <div class="chat-header">
+      <div>
+        <strong>NovaGift AI Desk</strong><br/>
+        <span>Corporate gifting assistant</span>
+      </div>
+      <div class="chat-status">
+        <div class="chat-status-dot"></div>
+        <span>Online</span>
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg msg-bot">
+        Hi there 👋, share your use case (onboarding, festival, client gifting) and estimated quantity to get a quick quote.
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Type your message..." />
+      <button id="chatSend"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <div class="logo-badge">
+          <div class="logo-inner">NG</div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">NovaGift Cloud</div>
+          <div class="brand-sub">Analytics‑driven corporate gifting</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <div class="pill">GA4 ready • IMC</div>
+        <button class="btn btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+          Platform overview
+        </button>
+        <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Book a demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">
+            <div class="hero-dot"></div>
+            Real‑time analytics for every gift campaign
+          </div>
+          <h1 class="hero_title">High‑tech corporate gifting with live GA4 dashboards.</h1>
+          <p class="hero_sub">
+            NovaGift connects your gifting, GA4 analytics, and IMC channels so HR, marketing, and CX teams can measure the impact of every hamper, swag kit, and festival drop.
+          </p>
+          <div class="hero-badges">
+            <div class="hero-badge">Pan‑India fulfilment</div>
+            <div class="hero-badge">API & webhooks</div>
+            <div class="hero-badge">Secure enterprise stack</div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+              View pricing
+            </button>
+            <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Talk to sales
+            </button>
+          </div>
+          <div class="hero-kpis">
+            <div>
+              <strong>18k+</strong>
+              Gifts shipped across India
+            </div>
+            <div>
+              <strong>4.9★</strong>
+              Average campaign rating
+            </div>
+            <div>
+              <strong>&lt; 7 days</strong>
+              From brief to first shipment
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="glow-orb"></div>
+          <div class="hero-dashboard">
+            <div class="hero-dashboard-header">
+              <span>Campaign: Diwali 2025 · Mumbai, Bengaluru, Remote</span>
+              <span class="status-pill">Live · GA4</span>
+            </div>
+            <div class="chart-row">
+              <div class="spark"></div>
+              <div class="stat-card">
+                <div class="stat-label">Conversion from kit landing pages</div>
+                <div class="stat-value">32.4%</div>
+                <div class="stat-tag">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                  +11.2% vs last year
+                </div>
+              </div>
+            </div>
+            <div class="chart-row" style="margin-top:10px;">
+              <div class="stat-card">
+                <div class="stat-label">Unique recipients tracked (GA4 user_id)</div>
+                <div class="stat-value">1,842</div>
+                <div class="stat-tag" style="color:#facc15;">
+                  <i class="fa-regular fa-clock"></i>
+                  92% confirmed addresses
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Engagement triggered from IMC (Instagram)</div>
+                <div class="stat-value">673</div>
+                <div class="stat-tag">
+                  <i class="fa-brands fa-instagram"></i>
+                  Story swipe‑ups
+                </div>
+              </div>
+            </div>
+            <div class="event-log">
+              <div class="event-item">
+                <span>event: gift_box_opened</span>
+                <span>+312</span>
+              </div>
+              <div class="event-item">
+                <span>event: feedback_submitted</span>
+                <span>+97</span>
+              </div>
+              <div class="event-item">
+                <span>event: imc_click_instagram</span>
+                <span>+184</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-head">
+        <div class="section-eyebrow">About NovaGift</div>
+        <h2 class="section-title">Corporate gifting built for data‑driven teams.</h2>
+        <p class="section-sub">
+          From curated hampers to fully automated campaigns, NovaGift connects your gifting stack with GA4, CRM, and IMC (Instagram‑first) journeys so every send is measurable.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>What NovaGift does for your company</h3>
+          <p>
+            NovaGift replaces spreadsheets and scattered vendors with a single, analytics‑ready gifting platform tailored for HR, marketing, and CX teams.
+          </p>
+          <ul>
+            <li>Central dashboard for employees, clients, and partners across locations</li>
+            <li>Pre‑built workflows for onboarding, anniversaries, festivals, events, and wins</li>
+            <li>Native GA4 integration using gtag.js so every landing page view is tracked</li>
+            <li>Direct IMC hooks so Instagram stories, reels, and DMs can trigger personalised gift flows</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">GA4 measurement</span>
+            <span class="tag">IMC automation</span>
+            <span class="tag tag-alt">API & webhooks</span>
+            <span class="tag tag-alt">Pan‑India logistics</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Who uses NovaGift</h3>
+          <p>
+            High‑growth startups and enterprises that want gifting experiences which feel premium but are fully measurable and easy to scale.
+          </p>
+          <ul>
+            <li>HR teams elevating onboarding and engagement without extra manual work</li>
+            <li>Brand and marketing teams running seasonal campaigns with GA4‑visible ROI</li>
+            <li>Customer success teams sending timely thank‑you kits and renewal hampers</li>
+            <li>Founders who want a single vendor for strategy, curation, packaging, and shipping</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Remote‑friendly workflows</span>
+            <span class="tag tag-alt">Enterprise‑grade security</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="section-head">
+        <div class="section-eyebrow">Pricing</div>
+        <h2 class="section-title">Transparent plans for every stage.</h2>
+        <p class="section-sub">
+          Start with a single campaign or roll out a year‑round gifting strategy across teams. All plans include GA4 tracking and IMC integrations.
+        </p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <div class="plan">
+          <h3>Starter Campaign</h3>
+          <p class="plan-desc">Perfect for one‑off gifting initiatives like Diwali, New Year, or launch celebrations.</p>
+          <div class="plan-price">From ₹999 / recipient <span>+ GST</span></div>
+          <ul>
+            <li>50 – 250 recipients across India</li>
+            <li>Curated catalogue with 3–4 hamper templates</li>
+            <li>Branding on sleeves, cards, and basic merchandise</li>
+            <li>Single GA4 property integration for campaign pages</li>
+          </ul>
+          <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Start a campaign
+          </button>
+          <p class="plan-cta">Ideal for HR, marketing, or CX teams testing structured corporate gifting.</p>
+        </div>
+
+        <!-- Growth -->
+        <div class="plan popular">
+          <div class="plan-badge">Most popular</div>
+          <h3>Growth Suite</h3>
+          <p class="plan-desc">Always‑on corporate gifting with role‑based access and rich analytics.</p>
+          <div class="plan-price">From ₹1,799 / recipient <span>+ platform fee</span></div>
+          <ul>
+            <li>250 – 1,000 recipients across multiple locations</li>
+            <li>Custom hamper design per audience and region</li>
+            <li>Advanced GA4 setup with event tracking and funnels</li>
+            <li>IMC workflows connecting Instagram campaigns to gifting journeys</li>
+            <li>Dedicated CSM and priority fulfilment</li>
+          </ul>
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Talk to sales
+          </button>
+          <p class="plan-cta">Best for high‑growth teams running regular onboarding and festival campaigns.</p>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="plan">
+          <h3>Enterprise Cloud</h3>
+          <p class="plan-desc">Fully bespoke gifting stack with security reviews, SSO, and custom SLAs.</p>
+          <div class="plan-price">Custom pricing <span>based on volume & scope</span></div>
+          <ul>
+            <li>1,000+ recipients and multi‑country rollouts</li>
+            <li>Deep integrations with HRMS, CRM, and data warehouse</li>
+            <li>Multi‑property GA4, custom dimensions, and exports</li>
+            <li>IMC orchestration across Instagram, email, and SMS</li>
+            <li>Quarterly strategy reviews and on‑site support</li>
+          </ul>
+          <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Book enterprise demo
+          </button>
+          <p class="plan-cta">For organisations treating corporate gifting as a strategic experience channel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head">
+        <div class="section-eyebrow">Connect</div>
+        <h2 class="section-title">Share your brief. Get a live walkthrough.</h2>
+        <p class="section-sub">
+          Tell us about your audience, budgets, and timelines. A gifting specialist will respond with concepts, pricing, and a GA4 tracking plan.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="panel">
+          <form id="leadForm">
+            <div class="field">
+              <label for="name">
+                Full name
+                <span class="req">*</span>
+              </label>
+              <input id="name" name="name" required placeholder="e.g. Priya Sharma" />
+            </div>
+            <div class="field">
+              <label for="company">
+                Company
+                <span class="req">*</span>
+              </label>
+              <input id="company" name="company" required placeholder="e.g. Stellar Labs Pvt. Ltd." />
+            </div>
+            <div class="field">
+              <label for="email">
+                Work email
+                <span class="req">*</span>
+              </label>
+              <input id="email" name="email" type="email" required placeholder="name@company.com" />
+            </div>
+            <div class="field">
+              <label for="phone">
+                Mobile / WhatsApp
+              </label>
+              <input id="phone" name="phone" placeholder="+91‑XXXXXXXXXX" />
+            </div>
+            <div class="field">
+              <label for="usecase">
+                Primary use case
+                <span class="req">*</span>
+              </label>
+              <select id="usecase" name="usecase" required>
+                <option value="">Select one</option>
+                <option>New employee onboarding</option>
+                <option>Festivals & seasonal campaigns</option>
+                <option>Client appreciation & renewals</option>
+                <option>Sales incentives & rewards</option>
+                <option>Events, town halls & launches</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quantity">
+                Approx. recipient count
+                <span class="req">*</span>
+              </label>
+              <select id="quantity" name="quantity" required>
+                <option value="">Select range</option>
+                <option>Up to 50</option>
+                <option>50 – 250</option>
+                <option>250 – 1,000</option>
+                <option>1,000 – 5,000</option>
+                <option>5,000+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">
+                Approx. budget per recipient (₹)
+              </label>
+              <select id="budget" name="budget">
+                <option value="">Select range</option>
+                <option>₹500 – ₹999</option>
+                <option>₹1,000 – ₹1,999</option>
+                <option>₹2,000 – ₹3,999</option>
+                <option>₹4,000+</option>
+                <option>Not decided yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">
+                Brief & timelines
+              </label>
+              <textarea id="message" name="message" placeholder="Share key dates, locations, themes, and any IMC requirements (e.g. Instagram‑first teaser campaign)."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Submit brief
+            </button>
+            <div class="helper" id="formStatus">
+              No spam, no pushy follow‑ups — just a tailored plan for your team.
+            </div>
+          </form>
+        </div>
+        <div class="contact-side">
+          <div class="contact-chip">
+            <i class="fa-regular fa-bolt"></i>
+            <span>Avg. response time: &lt; 4 working hours</span>
+          </div>
+          <p>
+            Looking for something last‑minute for a town hall, client visit, or festival? Share the deadline and quantity in the form, and the team will prioritise your request.
+          </p>
+          <p>
+            For direct IMC collaborations or Instagram‑first campaigns, you can also message
+            <strong>@your_imc_handle</strong> on Instagram with your company name and use case.
+          </p>
+          <p>
+            Prefer email or a quick call? Write to
+            <strong>hello@novagift.cloud</strong> or call <strong>+91‑98765‑43210</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> NovaGift Cloud. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <span>·</span>
+        <a href="#about">About</a>
+        <span>·</span>
+        <a href="#pricing">Pricing</a>
+        <span>·</span>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Chatbox toggle
+    const chatToggle = document.getElementById('chatToggle');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatInput = document.getElementById('chatInput');
+    const chatBody = document.getElementById('chatBody');
+    const chatSend = document.getElementById('chatSend');
+
+    chatToggle.addEventListener('click', () => {
+      const isOpen = chatWindow.style.display === 'flex';
+      chatWindow.style.display = isOpen ? 'none' : 'flex';
+      if (!isOpen) {
+        setTimeout(() => chatInput.focus(), 150);
+      }
+    });
+
+    function appendMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.className = 'msg ' + (sender === 'user' ? 'msg-user' : 'msg-bot');
+      msg.textContent = text;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function handleChatSend() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      chatInput.value = '';
+      // Simple bot: echo + prompt
+      setTimeout(() => {
+        appendMessage(
+          'Thanks! The team will map this to a gifting plan and GA4 events like "gift_box_opened" and "feedback_submitted". Leave your email in the form so the proposal reaches you.',
+          'bot'
+        );
+      }, 500);
+    }
+
+    chatSend.addEventListener('click', handleChatSend);
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleChatSend();
+      }
+    });
+
+    // Lead form (front-end only)
+    const leadForm = document.getElementById('leadForm');
+    const formStatus = document.getElementById('formStatus');
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formStatus.textContent = 'Thank you! Your brief has been logged. Expect a reply within one business day.';
+      formStatus.style.color = '#4ade80';
+      this.reset();
+      // GA4 event hook example (will work when GA4 ID is valid)
+      if (typeof gtag === 'function') {
+        gtag('event', 'lead_form_submitted', {
+          event_category: 'lead',
+          event_label: 'contact_section',
+        });
+      }
+    });
+
+    // Example IMC click tracking for Instagram icon
+    const imcIcon = document.querySelector('.imc-icon');
+    imcIcon.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'imc_click_instagram', {
+          event_category: 'imc',
+          event_label: 'side_bar',
+        });
+      }
+    });
+  </script>
+</body>
+</html>
